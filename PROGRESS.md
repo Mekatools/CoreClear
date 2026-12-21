@@ -7,7 +7,7 @@
 
 ## Planned File Structure (v1.0)
 - `src/CoreClear.Safety.ps1` — paths, local logging, link-safe path checks, write-once snapshot & validation
-- `src/CoreClear.Scanner.ps1` — PC health scan, startup apps, Keep list, sample data for `-Preview` / Demo
+- `src/CoreClear.Scanner.ps1` — PC health scan, startup apps, Keep list, Never-Touch filter, sample data for `-Preview` / Demo
 - `src/CoreClear.Cleanup.ps1` — approved temp/cache path scanning and boundary-safe cleanup
 - `src/CoreClear.Performance.ps1` — visual effects, power plan, startup toggles, restore point, Normal restore
 - `src/CoreClear.Extreme.ps1` — only built after allowlist review and explicit approval
@@ -18,25 +18,26 @@
 
 ## 1.0 Milestones
 - [x] Repo setup (`PROGRESS.md`, `.gitignore`, `LICENSE`, `README.md`)
-- [ ] Core safety module (logging, path validation, snapshot/backup & restore)
-- [ ] Scanner & PC health reader (disk, SSD/HDD, RAM, startup apps, Keep list)
-- [ ] Modes: Normal (restore) & Performance (temp/cache cleanup, visual effects, power plan, startup apps)
+- [x] Core safety module (`src/CoreClear.Safety.ps1` + `tests/Safety.Tests.ps1`)
+- [x] Scanner, Keep list, Never-Touch & Demo data (`src/CoreClear.Scanner.ps1` + `tests/Scanner.Tests.ps1`)
+- [ ] Temp/cache cleanup (`src/CoreClear.Cleanup.ps1` + `tests/Cleanup.Tests.ps1` — verify CI green)
+- [ ] Performance mode & Normal restore (`src/CoreClear.Performance.ps1` + tests)
 - [ ] Extreme mode allowlist review & approval before coding
 - [ ] WPF UI (First-run Terms, Home, Preview/Summary, Progress, Results, Try Demo / `-Preview`)
 - [ ] Double-click launcher (`Launch CoreClear.bat`)
-- [ ] Automated tests in GitHub Actions (restore, Keep list, Preview, cleanup boundaries)
 - [ ] GitHub Actions release workflow (pinned actions, tests, zip + `SHA256SUMS.txt` + attestation)
-- [ ] Cloudflare Workers website (Apple-minimal light theme, sample demo, SHA-256 verify steps)
+- [ ] Cloudflare Workers website (clean light theme, sample demo, zip download + SHA-256 verify steps)
 
 ## Completed Steps
-- Step 1: Created `CoreClear` GitHub repository and `PROGRESS.md`.
-- Step 2: Added `.gitignore`.
-- Step 3: Added MIT `LICENSE`.
-- Step 4: Added `README.md`.
-- Step 5: Marked Repo setup complete and added planned v1.0 file layout to `PROGRESS.md`.
+- Step 1–5: Repo setup (`PROGRESS.md`, `.gitignore`, `LICENSE`, `README.md`).
+- Step 6–8: `src/CoreClear.Safety.ps1`, `tests/Safety.Tests.ps1`, and `.github/workflows/ci.yml`.
+- Step 9–11: `src/CoreClear.Scanner.ps1`, `tests/Scanner.Tests.ps1`, and `src/CoreClear.Cleanup.ps1`.
+- Step 12–13: `tests/Cleanup.Tests.ps1` and updated `PROGRESS.md`.
 
 ## Notes & Decisions
 - Workflow stays inside GitHub (file creation, Pester tests in Actions, releases).
+- Tool UI theme: Clean **black-and-white monochrome light theme** (`#FFFFFF`/`#FAFAFA` cards, `#111111` ink-black accents & text, subtle neutral gray borders).
+- Distribution: `.zip` release with `Launch CoreClear.bat` (no `.exe` in v1.0, no `irm | iex` download commands).
 - Original first snapshot must never be overwritten; Normal mode always restores original pre-CoreClear settings.
 - Extreme mode background features & app allowlist must be reviewed and approved before coding.
 - Code must stay compatible with built-in Windows PowerShell 5.1 (no PS 7-only syntax).
