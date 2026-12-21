@@ -127,11 +127,11 @@ function Build-CoreClearSummaryModel {
     }
 
     return [PSCustomObject]@{
-        Mode              = $Mode
-        TurnOffText       = $turnOffText
-        IrreversibleText  = $removeText
-        KeptText          = $keptText
-        HasIrreversible   = (@($IrreversibleItems).Count -gt 0)
+        Mode             = $Mode
+        TurnOffText      = $turnOffText
+        IrreversibleText = $removeText
+        KeptText         = $keptText
+        HasIrreversible  = (@($IrreversibleItems).Count -gt 0)
     }
 }
 
@@ -612,14 +612,15 @@ function Start-CoreClearApp {
             $keepBtn.Content = 'Keep'
             $keepBtn.Padding = New-Object System.Windows.Thickness(10, 4, 10, 4)
             $keepBtn.Margin = New-Object System.Windows.Thickness(8, 0, 0, 0)
-            $keepBtn.Tag = $KeepCandidateName
+            $keepBtn.Tag = [PSCustomObject]@{ AppName = $KeepCandidateName; CheckBox = $cb }
             $keepBtn.Add_Click({
                 param($sender, $e)
-                Add-CoreClearKeepApp -AppName ([string]$sender.Tag) -BaseDir $state.BaseDir | Out-Null
+                $info = $sender.Tag
+                Add-CoreClearKeepApp -AppName ([string]$info.AppName) -BaseDir $state.BaseDir | Out-Null
                 $sender.IsEnabled = $false
                 $sender.Content = 'Kept'
-                $cb.IsChecked = $false
-                $cb.IsEnabled = $false
+                $info.CheckBox.IsChecked = $false
+                $info.CheckBox.IsEnabled = $false
             })
             [System.Windows.Controls.DockPanel]::SetDock($keepBtn, [System.Windows.Controls.Dock]::Right)
             $row.Children.Add($keepBtn) | Out-Null
@@ -653,7 +654,13 @@ function Start-CoreClearApp {
             $chkRp.Visibility = [System.Windows.Visibility]::Collapsed
             $paths = Get-CoreClearPaths -BaseDir $state.BaseDir
             $hasSnap = $state.IsDemo -or (Test-CoreClearSnapshot -SnapshotPath $paths.OriginalSnapshotPath)
-            & $addCheckboxRow 'Normal' 'RestoreAll' 'Restore original pre-CoreClear settings' (if ($hasSnap) { 'Restores Visual Effects, Power Plan, Startup apps, and reversible Extreme background settings.' } else { 'No saved snapshot found yet.' }) $hasSnap (-not $hasSnap) ''
+            $restoreNote = if ($hasSnap) {
+                'Restores Visual Effects, Power Plan, Startup apps, and reversible Extreme background settings.'
+            }
+            else {
+                'No saved snapshot found yet.'
+            }
+            & $addCheckboxRow 'Normal' 'RestoreAll' 'Restore original pre-CoreClear settings' $restoreNote $hasSnap (-not $hasSnap) ''
             & $showScreen 'PanelCustomize'
             return
         }
