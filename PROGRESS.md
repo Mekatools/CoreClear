@@ -20,8 +20,8 @@
 - [x] Repo setup (`PROGRESS.md`, `.gitignore`, `LICENSE`, `README.md`)
 - [x] Core safety module (`src/CoreClear.Safety.ps1` + `tests/Safety.Tests.ps1`)
 - [x] Scanner, Keep list, Never-Touch & Demo data (`src/CoreClear.Scanner.ps1` + `tests/Scanner.Tests.ps1`)
-- [ ] Temp/cache cleanup (`src/CoreClear.Cleanup.ps1` + `tests/Cleanup.Tests.ps1` — verify CI green)
-- [ ] Performance mode & Normal restore (`src/CoreClear.Performance.ps1` + tests)
+- [x] Temp/cache cleanup (`src/CoreClear.Cleanup.ps1` + `tests/Cleanup.Tests.ps1`)
+- [x] Performance mode & Normal restore (`src/CoreClear.Performance.ps1` + `tests/Performance.Tests.ps1`)
 - [ ] Extreme mode allowlist review & approval before coding
 - [ ] WPF UI (First-run Terms, Home, Preview/Summary, Progress, Results, Try Demo / `-Preview`)
 - [ ] Double-click launcher (`Launch CoreClear.bat`)
@@ -32,7 +32,8 @@
 - Step 1–5: Repo setup (`PROGRESS.md`, `.gitignore`, `LICENSE`, `README.md`).
 - Step 6–8: `src/CoreClear.Safety.ps1`, `tests/Safety.Tests.ps1`, and `.github/workflows/ci.yml`.
 - Step 9–11: `src/CoreClear.Scanner.ps1`, `tests/Scanner.Tests.ps1`, and `src/CoreClear.Cleanup.ps1`.
-- Step 12–13: `tests/Cleanup.Tests.ps1` and updated `PROGRESS.md`.
+- Step 12–13: `tests/Cleanup.Tests.ps1` and `PROGRESS.md` update.
+- Step 14–16: `src/CoreClear.Performance.ps1`, `tests/Performance.Tests.ps1`, and `PROGRESS.md` update.
 
 ## Notes & Decisions
 - Workflow stays inside GitHub (file creation, Pester tests in Actions, releases).
