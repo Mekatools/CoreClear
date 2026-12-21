@@ -10,8 +10,8 @@
 - `src/CoreClear.Scanner.ps1` — PC health scan, startup apps, Keep list, Never-Touch filter, sample data for `-Preview` / Demo
 - `src/CoreClear.Cleanup.ps1` — approved temp/cache path scanning and boundary-safe cleanup
 - `src/CoreClear.Performance.ps1` — visual effects, power plan, startup toggles, restore point, Normal restore
-- `src/CoreClear.Extreme.ps1` — only built after allowlist review and explicit approval
-- `src/CoreClear.UI.ps1` — WPF window (Terms, Home, Preview/Summary, Progress, Results, Try Demo)
+- `src/CoreClear.Extreme.ps1` — audited 4-feature / 11-app Extreme mode, write-once Extreme snapshot & restore
+- `src/CoreClear.UI.ps1` — WPF window (Terms, Home, Customize, Summary, Progress, Results, Keep List, Try Demo)
 - `Launch CoreClear.bat` — simple double-click launcher
 - `tests/*.Tests.ps1` — Pester tests run in GitHub Actions (`windows-latest`)
 - `.github/workflows/ci.yml` — automated CI test workflow
@@ -22,7 +22,7 @@
 - [x] Scanner, Keep list, Never-Touch & Demo data (`src/CoreClear.Scanner.ps1` + `tests/Scanner.Tests.ps1`)
 - [x] Temp/cache cleanup (`src/CoreClear.Cleanup.ps1` + `tests/Cleanup.Tests.ps1`)
 - [x] Performance mode & Normal restore (`src/CoreClear.Performance.ps1` + `tests/Performance.Tests.ps1`)
-- [ ] Extreme mode allowlist review & approval before coding
+- [x] Extreme mode allowlist & implementation (`src/CoreClear.Extreme.ps1` + `tests/Extreme.Tests.ps1`)
 - [ ] WPF UI (First-run Terms, Home, Preview/Summary, Progress, Results, Try Demo / `-Preview`)
 - [ ] Double-click launcher (`Launch CoreClear.bat`)
 - [ ] GitHub Actions release workflow (pinned actions, tests, zip + `SHA256SUMS.txt` + attestation)
@@ -34,11 +34,10 @@
 - Step 9–11: `src/CoreClear.Scanner.ps1`, `tests/Scanner.Tests.ps1`, and `src/CoreClear.Cleanup.ps1`.
 - Step 12–13: `tests/Cleanup.Tests.ps1` and `PROGRESS.md` update.
 - Step 14–16: `src/CoreClear.Performance.ps1`, `tests/Performance.Tests.ps1`, and `PROGRESS.md` update.
+- Step 17–20: Audited Extreme allowlist (`Microsoft.GamingApp` removed), `src/CoreClear.Extreme.ps1`, `tests/Extreme.Tests.ps1`, and `PROGRESS.md` update.
 
 ## Notes & Decisions
-- Workflow stays inside GitHub (file creation, Pester tests in Actions, releases).
-- Tool UI theme: Clean **black-and-white monochrome light theme** (`#FFFFFF`/`#FAFAFA` cards, `#111111` ink-black accents & text, subtle neutral gray borders).
-- Distribution: `.zip` release with `Launch CoreClear.bat` (no `.exe` in v1.0, no `irm | iex` download commands).
-- Original first snapshot must never be overwritten; Normal mode always restores original pre-CoreClear settings.
-- Extreme mode background features & app allowlist must be reviewed and approved before coding.
-- Code must stay compatible with built-in Windows PowerShell 5.1 (no PS 7-only syntax).
+- Tool UI theme: Clean black-and-white light theme (`#F6F6F7` / `#FFFFFF` cards, `#111111` ink-black buttons & text) with subtle semantic tints kept ONLY on risk badges/irreversible warnings for safety.
+- Distribution: `.zip` release with `Launch CoreClear.bat` (no `.exe` in v1.0, no `irm | iex`).
+- Original first snapshots (`original-snapshot.json` and `original-extreme-snapshot.json`) are write-once and never overwritten.
+- Visual verification of WPF UI must be done on a real Windows 10/11 PC because GitHub Actions is headless.
