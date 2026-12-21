@@ -1,0 +1,16 @@
+# Local user backups, snapshots, and logs (never commit personal machine state)
+logs/
+backups/
+snapshots/
+*.log
+
+# Local environment or secret files (safety net - never store secrets in repo)
+.env
+.env.*
+*.key
+*.pem
+
+# Editor and OS clutter
+.vscode/
+Thumbs.db
+Desktop.ini
